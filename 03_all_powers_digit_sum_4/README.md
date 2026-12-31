@@ -1,7 +1,8 @@
 # 03 — Complete Unconditional Refutation of Base-10 Digit Sum 4 for All Perfect Powers ($k \ge 3$ to Infinity)
 
 **Author:** Victor Logvinovich ([ORCID: 0009-0007-2040-6955](https://orcid.org/0009-0007-2040-6955), `lomakez@icloud.com`)  
-**Completes:** Problem 01 ([DOI: 10.13140/RG.2.2.15610.73922](https://doi.org/10.13140/RG.2.2.15610.73922)) and Problem 02 ([ResearchGate Preprint](https://www.researchgate.net/publication/420012982_Unconditional_Refutation_of_Base-10_Digit_Sum_4_for_Higher_Powers_Irredundant_3D_Torus_Coverings_for_All_3_k_18_and_Complete_Galois_Classification_Over_Q2_3_5))  
+**Preprint DOI:** [10.13140/RG.2.2.14313.12641](https://doi.org/10.13140/RG.2.2.14313.12641)  
+**Completes:** Problem 01 ([DOI: 10.13140/RG.2.2.15610.73922](https://doi.org/10.13140/RG.2.2.15610.73922)) and Problem 02 ([DOI: 10.13140/RG.2.2.25047.92322](https://doi.org/10.13140/RG.2.2.25047.92322))  
 **Verifier:** `all_powers_digit_sum4_verifier.py` (`v1.0.0-ALL-POWERS-ZERO-RNG`) + clean-room `independent_auditor_p03_v3.c`  
 **Clean-Room C11 Audit:** PASSED 100% — ALL 973 / 973 primes in `[19, 7723]` (0 gaps, 0 survivors, `17,458.92s` on 4 threads; see `clean_room_audit_log_973.txt`)  
 **Certificate SHA-256:** `d515013cccc7f29f28e6d18e155796ec8a5c3c0e161696144f08cc77b747feb7`  
@@ -44,7 +45,7 @@ The bound $k \ge 3$ is sharp, since $2^2 = 4$, $20^2 = 400$, and $101^2 = 10201$
 - `torus_ultra_finisher_v3.c` — L2-bitset + 4-thread-per-prime C11 prover (Stage 3: closes the final 10 hardest primes).
 - `merge_witnesses.py` — Deterministic CSV merger & coverage checker.
 - `clean_room_audit_log_973.txt` — Verbatim console output of the completed 100% clean-room audit (`17,458.92s`, 4 threads, `0 gaps, 0 survivors`).
-- `independent_auditor_p03_v3.c` — **Zero-shared-code** 4-thread clean-room C11 auditor performing exact trial primality, Lucas certification, step-by-step $\operatorname{ord}_p(10)$, and Lagrange-complete Euler verification across all 973 / 973 primes.
+- `independent_auditor_p03_v3.c` — **Zero-shared-code** 4-thread clean-room C11 auditor performing exact trial primality, Lucas certification, step-by-step $\mathrm{ord}_p(10)$, and Lagrange-complete Euler verification across all 973 / 973 primes.
 
 ---
 
