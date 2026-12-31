@@ -1,6 +1,7 @@
 # 04 — Complete Unconditional Refutation of Duodecimal (Base-12) Digit Sum 4 for All Perfect Powers ($k \ge 3$ to Infinity)
 
 **Author:** Victor Logvinovich ([ORCID: 0009-0007-2040-6955](https://orcid.org/0009-0007-2040-6955), `lomakez@icloud.com`)  
+**Preprint DOI:** [10.13140/RG.2.2.21915.30249](https://doi.org/10.13140/RG.2.2.21915.30249)  
 **Companion to:** Problem 03 ([DOI: 10.13140/RG.2.2.14313.12641](https://doi.org/10.13140/RG.2.2.14313.12641), base-10 complete closure)  
 **Verifier:** `duodecimal_all_powers_digit_sum4_verifier.py` (`v1.0.1-B12-ALL-POWERS-ZERO-RNG-DEC60`) + clean-room `independent_auditor_p04_B12.c`  
 **Clean-Room C11 Audit:** **PASSED 100%** — ALL `934 / 934` primes in `[7, 7351]`, `0` gaps, `0` survivors (`16,358.69s` = 4h 32m 39s on 4 CPU threads; log archived in `clean_room_audit_log_B12_934.txt`)  
@@ -42,7 +43,7 @@ The bound $k \ge 3$ is sharp, since $2^2 = 4_{12}$, $13^2 = 121_{12}$, $42^2 = 1
 - `clean_room_audit_log_B12_934.txt` — Verbatim 100% clean-room C11 audit log (`934 / 934` primes, `0` gaps, `0` survivors, `16,358.69s` on 4 threads).
 - `torus_prover_B12_v1.c` — Primary 4-thread L2-bitset C11 prover (closes 933 / 934 primes in 13,749.1s).
 - `torus_B12_finish_6791.c` — Dedicated 4-thread inline 3-prime C11 finisher (closes the final prime $q = 6791$ in 1,257.5s with 4 primes).
-- `independent_auditor_p04_B12.c` — **Zero-shared-code** 4-thread clean-room C11 auditor performing exact trial primality, Lucas certification, step-by-step $\operatorname{ord}_p(12)$, and Lagrange-complete Euler verification across all 934 / 934 primes.
+- `independent_auditor_p04_B12.c` — **Zero-shared-code** 4-thread clean-room C11 auditor performing exact trial primality, Lucas certification, step-by-step $\mathrm{ord}_p(12)$, and Lagrange-complete Euler verification across all 934 / 934 primes.
 
 ---
 
