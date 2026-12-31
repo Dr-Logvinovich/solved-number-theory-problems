@@ -20,7 +20,7 @@ Every problem in this repository is resolved by reducing an infinite Diophantine
 | **01** | **No fourth power has decimal digit sum 4**<br>$n^4 \neq 10^a + 10^b + 10^c + 10^d$ ($n \in \mathbb{Z}$) and $s_{10}(n^4) \neq 4$ | Unique minimal 5-prime cover on $(\mathbb{Z}/24\mathbb{Z})^3$ (13,824 ordered cells) + secondary 9-prime cover on $(\mathbb{Z}/72\mathbb{Z})^3$ (all $p < 10^5$) | **Level-A (v1.0.2)**<br>[DOI: 10.13140/RG.2.2.15610.73922](https://doi.org/10.13140/RG.2.2.15610.73922) | [`01_fourth_power_digit_sum_4/`](./01_fourth_power_digit_sum_4/)<br>`bcbbe7cbc6b6f8ae...` |
 | **02** | **Higher powers with decimal digit sum 4 ($3 \le k \le 18$)**<br>$s_{10}(n^k) \neq 4$ for all $3 \le k \le 18$ (59.38% of mod-9-surviving $k$, 72.92% overall) + full classification of $\alpha^4$ over $\mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5})$ | Exact mod-9 dichotomy ($3 \nmid k$) + 6 irredundant 3D torus covers for $k \in \lbrace 4, 5, 7, 11, 13, 17 \rbrace$ (21 Lucas-certified primes, 155,565 ordered cells) + Galois descent | **Level-A (v1.0.0)**<br>[DOI: 10.13140/RG.2.2.25047.92322](https://doi.org/10.13140/RG.2.2.25047.92322) | [`02_higher_powers_digit_sum_4/`](./02_higher_powers_digit_sum_4/)<br>`7243aabe80784994...` |
 | **03** | **Base-10 complete closure for ALL $k \ge 3$ to infinity**<br>$n^k \neq 10^a + 10^b + 10^c + 10^d$ ($n \in \mathbb{Z}$) and $s_{10}(n^k) \neq 4$ ($n \ge 0$) for **every integer $k \ge 3$** (sharp at $k = 2$) | Verbatim Laurent (2008) + Bugeaud (2002) ceiling $K_0(10) = 7725$ (all 7 branches closed for $q \ge 7727$) + complete 3D torus registry for all 973 primes $19 \le q \le 7723$ (4,945 distinct Lucas-certified primes) | **Level-A (v1.0.2)**<br>[DOI: 10.13140/RG.2.2.14313.12641](https://doi.org/10.13140/RG.2.2.14313.12641)<br>Clean-room audited 973/973 (`17,458.92s`, 0 gaps, 0 survivors) | [`03_all_powers_digit_sum_4/`](./03_all_powers_digit_sum_4/)<br>Cert: `d515013cccc7f29f...`<br>CSV: `6e142b8fd29ca46f...` |
-| **04** | **Base-12 (duodecimal) complete closure for ALL $k \ge 3$ to infinity**<br>$n^k \neq 12^a + 12^b + 12^c + 12^d$ ($n \in \mathbb{Z}$) and $s_{12}(n^k) \neq 4$ ($n \ge 0$) for **every integer $k \ge 3$** (sharp at $k = 2$: $1729^2 = 1002001_{12}$) | Exact $(v_2, v_3)$ elimination of all $c = 0$ branches + mod 11 ($5 \mid k$) + irredundant 5-prime covers for $k \in \lbrace 3, 4 \rbrace$ + 60-digit independence-free ceiling $K_0(12) = 7367$ ($g = 1, C = 66.8$) + complete 934-prime registry $7 \le q \le 7351$ (4,749 distinct Lucas primes) | **Level-A (v1.0.1 FINAL)**<br>Clean-room audited 934/934 (`16,358.69s`, 0 gaps, 0 survivors) | [`04_duodecimal_all_powers_digit_sum_4/`](./04_duodecimal_all_powers_digit_sum_4/)<br>Cert: `a87405852c0fb0e3...`<br>CSV: `e3d4139b8655ded6...` |
+| **04** | **Base-12 (duodecimal) complete closure for ALL $k \ge 3$ to infinity**<br>$n^k \neq 12^a + 12^b + 12^c + 12^d$ ($n \in \mathbb{Z}$) and $s_{12}(n^k) \neq 4$ ($n \ge 0$) for **every integer $k \ge 3$** (sharp at $k = 2$: $1729^2 = 1002001_{12}$) | Exact $(v_2, v_3)$ elimination of all $c = 0$ branches + mod 11 ($5 \mid k$) + irredundant 5-prime covers for $k \in \lbrace 3, 4 \rbrace$ + 60-digit independence-free ceiling $K_0(12) = 7367$ ($g = 1, C = 66.8$) + complete 934-prime registry $7 \le q \le 7351$ (4,749 distinct Lucas primes) | **Level-A (v1.0.1 FINAL)**<br>[DOI: 10.13140/RG.2.2.21915.30249](https://doi.org/10.13140/RG.2.2.21915.30249)<br>Clean-room audited 934/934 (`16,358.69s`, 0 gaps, 0 survivors) | [`04_duodecimal_all_powers_digit_sum_4/`](./04_duodecimal_all_powers_digit_sum_4/)<br>Cert: `a87405852c0fb0e3...`<br>CSV: `e3d4139b8655ded6...` |
 
 ---
 
@@ -29,7 +29,7 @@ Every problem in this repository is resolved by reducing an infinite Diophantine
 No external `pip` packages or third-party C libraries are required. Clone the repository and run both the primary verifiers and the zero-shared-code clean-room auditors:
 
 ```bash
-git clone https://github.com/Dr-Logvinovich/solved-number-theory-problems.git
+git clone [https://github.com/Dr-Logvinovich/solved-number-theory-problems.git](https://github.com/Dr-Logvinovich/solved-number-theory-problems.git)
 cd solved-number-theory-problems
 
 # Problem 01: s_10(n^4) != 4  (15/15 self-tests + 7/7 clean-room audit, ~1s)
@@ -126,7 +126,7 @@ solved-number-theory-problems/
   year   = {2026},
   month  = {December},
   doi    = {10.13140/RG.2.2.15610.73922},
-  url    = {https://github.com/Dr-Logvinovich/solved-number-theory-problems/tree/main/01_fourth_power_digit_sum_4}
+  url    = {[https://github.com/Dr-Logvinovich/solved-number-theory-problems/tree/main/01_fourth_power_digit_sum_4](https://github.com/Dr-Logvinovich/solved-number-theory-problems/tree/main/01_fourth_power_digit_sum_4)}
 }
 
 @misc{logvinovich2026higher,
@@ -135,7 +135,7 @@ solved-number-theory-problems/
   year   = {2026},
   month  = {December},
   doi    = {10.13140/RG.2.2.25047.92322},
-  url    = {https://github.com/Dr-Logvinovich/solved-number-theory-problems/tree/main/02_higher_powers_digit_sum_4}
+  url    = {[https://github.com/Dr-Logvinovich/solved-number-theory-problems/tree/main/02_higher_powers_digit_sum_4](https://github.com/Dr-Logvinovich/solved-number-theory-problems/tree/main/02_higher_powers_digit_sum_4)}
 }
 
 @misc{logvinovich2026allpowers,
@@ -144,7 +144,7 @@ solved-number-theory-problems/
   year   = {2026},
   month  = {December},
   doi    = {10.13140/RG.2.2.14313.12641},
-  url    = {https://github.com/Dr-Logvinovich/solved-number-theory-problems/tree/main/03_all_powers_digit_sum_4}
+  url    = {[https://github.com/Dr-Logvinovich/solved-number-theory-problems/tree/main/03_all_powers_digit_sum_4](https://github.com/Dr-Logvinovich/solved-number-theory-problems/tree/main/03_all_powers_digit_sum_4)}
 }
 
 @misc{logvinovich2026duodecimal,
@@ -152,6 +152,7 @@ solved-number-theory-problems/
   title  = {No Perfect Power n^k (k >= 3) Has Duodecimal (Base-12) Digit Sum Equal to 4: Independence-Free Linear Forms in Two Logarithms and Complete 3D Modular Torus Coverings for All Primes q <= 7,351},
   year   = {2026},
   month  = {December},
-  url    = {https://github.com/Dr-Logvinovich/solved-number-theory-problems/tree/main/04_duodecimal_all_powers_digit_sum_4}
+  doi    = {10.13140/RG.2.2.21915.30249},
+  url    = {[https://github.com/Dr-Logvinovich/solved-number-theory-problems/tree/main/04_duodecimal_all_powers_digit_sum_4](https://github.com/Dr-Logvinovich/solved-number-theory-problems/tree/main/04_duodecimal_all_powers_digit_sum_4)}
 }
 ```
