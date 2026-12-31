@@ -1,0 +1,66 @@
+===========================================================================
+TORUS B12 ULTRA-FINISHER FOR FINAL PRIME q = 6791 (4 Threads)
+  Stage 1 (r=1, ZERO lifting, < 4 MB RAM): p1=1195217, p2=1303873, p3=25398341
+===========================================================================
+  q=6791 progress: a=108656/108656 (~100.0% work) | 1257.5s
+  Stage 1 done in 1257.47s: 700 survivors mod M=108656 (after 3 primes).
+  + p[4]=217313 (r=2) -> 0 survivors (M=217312)
+===========================================================================
+[CLOSED!] q=6791 | M=217312 | #p=4 | 1257.5s -> appended to witnesses_B12_7_7351.csv
+===========================================================================
+==========================================================================
+CLEAN-ROOM INDEPENDENT AUDITOR FOR BASE B = 12 (4 Threads, Euler + Lucas)
+  File: witnesses_B12_7_7351.csv | 934 rows covering ALL 934/934 primes in [7, 7351]
+==========================================================================
+  [AUDITED   20 /  934 rows (latest q=7151) | 893.0s]
+  [AUDITED   40 /  934 rows (latest q=6967) | 1715.6s]
+  [AUDITED   60 /  934 rows (latest q=6793) | 3051.2s]
+  [AUDITED   80 /  934 rows (latest q=6619) | 4459.8s]
+  [AUDITED  100 /  934 rows (latest q=6469) | 4944.2s]
+  [AUDITED  120 /  934 rows (latest q=6269) | 5447.5s]
+  [AUDITED  140 /  934 rows (latest q=6143) | 6190.0s]
+  [AUDITED  160 /  934 rows (latest q=5881) | 7031.2s]
+  [AUDITED  180 /  934 rows (latest q=5741) | 7735.6s]
+  [AUDITED  200 /  934 rows (latest q=5569) | 8363.8s]
+  [AUDITED  220 /  934 rows (latest q=5419) | 8886.2s]
+  [AUDITED  240 /  934 rows (latest q=5231) | 9591.8s]
+  [AUDITED  260 /  934 rows (latest q=5039) | 10221.3s]
+  [AUDITED  280 /  934 rows (latest q=4903) | 11756.2s]
+  [AUDITED  300 /  934 rows (latest q=4703) | 12233.5s]
+  [AUDITED  320 /  934 rows (latest q=4523) | 13114.0s]
+  [AUDITED  340 /  934 rows (latest q=4357) | 13576.3s]
+  [AUDITED  360 /  934 rows (latest q=4201) | 13967.0s]
+  [AUDITED  380 /  934 rows (latest q=4019) | 14375.8s]
+  [AUDITED  400 /  934 rows (latest q=3853) | 14690.7s]
+  [AUDITED  420 /  934 rows (latest q=3691) | 14989.2s]
+  [AUDITED  440 /  934 rows (latest q=3539) | 15172.7s]
+  [AUDITED  460 /  934 rows (latest q=6791) | 15269.3s]
+  [AUDITED  480 /  934 rows (latest q=3313) | 15438.2s]
+  [AUDITED  500 /  934 rows (latest q=3089) | 15523.4s]
+  [AUDITED  520 /  934 rows (latest q=3011) | 15623.3s]
+  [AUDITED  540 /  934 rows (latest q=2749) | 15705.7s]
+  [AUDITED  560 /  934 rows (latest q=2591) | 15848.2s]
+  [AUDITED  580 /  934 rows (latest q=2447) | 15887.0s]
+  [AUDITED  600 /  934 rows (latest q=2251) | 15934.5s]
+  [AUDITED  620 /  934 rows (latest q=2087) | 15978.7s]
+  [AUDITED  640 /  934 rows (latest q=1999) | 16025.7s]
+  [AUDITED  660 /  934 rows (latest q=1777) | 16154.2s]
+  [AUDITED  680 /  934 rows (latest q=1613) | 16203.3s]
+  [AUDITED  700 /  934 rows (latest q=1483) | 16252.1s]
+  [AUDITED  720 /  934 rows (latest q=1319) | 16288.1s]
+  [AUDITED  740 /  934 rows (latest q=1193) | 16311.5s]
+  [AUDITED  760 /  934 rows (latest q=1063) | 16324.5s]
+  [AUDITED  780 /  934 rows (latest q= 907) | 16335.8s]
+  [AUDITED  800 /  934 rows (latest q= 761) | 16338.9s]
+  [AUDITED  820 /  934 rows (latest q= 641) | 16341.5s]
+  [AUDITED  840 /  934 rows (latest q= 499) | 16344.8s]
+  [AUDITED  860 /  934 rows (latest q= 379) | 16346.5s]
+  [AUDITED  880 /  934 rows (latest q= 257) | 16347.3s]
+  [AUDITED  900 /  934 rows (latest q= 149) | 16347.8s]
+  [AUDITED  920 /  934 rows (latest q=  47) | 16347.9s]
+  [AUDITED  934 /  934 rows (latest q=1301) | 16358.7s]
+==========================================================================
+CLEAN-ROOM INDEPENDENT AUDIT (BASE B = 12) PASSED 100%!
+  Range verified: ALL 934 / 934 primes in [7, 7351] (0 gaps, 0 survivors)
+  Elapsed:        16358.69s (4 threads)
+==========================================================================

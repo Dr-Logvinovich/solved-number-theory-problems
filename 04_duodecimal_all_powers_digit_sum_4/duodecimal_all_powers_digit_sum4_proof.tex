@@ -1,0 +1,372 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,urlcolor=teal!75!black,linkcolor=teal!75!black,citecolor=teal!75!black]{hyperref}
+
+\definecolor{orcidteal}{HTML}{006666}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries No Perfect Power $n^k$ ($k \ge 3$) Has Duodecimal (Base-12) Digit Sum\\[0.25em]
+Equal to 4: Independence-Free Linear Forms in Two Logarithms and\\[0.25em]
+Complete 3D Modular Torus Coverings for All Primes $q \le 7\,351$}
+
+\vspace{1.1em}
+{\large\bfseries Victor Logvinovich}
+
+\vspace{0.5em}
+{\small
+Master of Physical and Mathematical Sciences, Researcher in Pedagogical Sciences (Mathematics),\\
+Kobrin, Belarus. \texttt{lomakez@icloud.com}, ORCID: \href{https://orcid.org/0009-0007-2040-6955}{\textcolor{orcidteal}{0009-0007-2040-6955}}
+}
+
+\vspace{0.7em}
+{\small
+Open-source verification suite, complete 934-prime witness registry, clean-room auditor, and SHA-256 certificates:\\
+\href{https://github.com/Dr-Logvinovich/solved-number-theory-problems}{\texttt{\textcolor{orcidteal}{https://github.com/Dr-Logvinovich/solved-number-theory-problems}}}
+}
+
+\vspace{0.6em}
+{\footnotesize
+December 31, 2026 $\cdot$ \texttt{duodecimal\_all\_powers\_digit\_sum4\_verifier.py v1.0.1} \& \texttt{independent\_auditor\_p04\_B12.c} (Zero-RNG)
+}
+\end{center}
+
+\vspace{0.4em}
+
+\begin{abstract}
+We resolve the base-$12$ (duodecimal) digit-sum-$4$ problem for \emph{all} perfect powers $n^k$ with $k \ge 3$. Specifically, we prove unconditionally that for every integer $k \ge 3$, the exponential Diophantine equation $n^k = 12^a + 12^b + 12^c + 12^d$ has no solutions in $\mathbb{Z} \times \mathbb{Z}_{\ge 0}^4$, and consequently every integer $n \ge 0$ satisfies $s_{12}(n^k) \neq 4$ (sharp at $k = 2$, where $2^2 = 4_{12}$, $13^2 = 121_{12}$, $42^2 = 1030_{12}$, $145^2 = 10201_{12}$, and the Hardy--Ramanujan number satisfies $1729^2 = 1002001_{12}$). Extending the four-pillar framework established for base~$10$ in Problem~03, we exploit two structural simplifications specific to $B = 12$: (I)~comparing $2$-adic and $3$-adic valuations via the invariant $v_2 - 2v_3$ eliminates \emph{all three} $c = 0$ degenerate branches ($4$, $12^a + 12^b + 2$, and $12^a + 3$) simultaneously for all $k \ge 3$, while reduction modulo~$11$ eliminates all $5 \mid k$; (II)~the two small non-trivial base exponents $k \in \{3, 4\}$ are closed by strictly irredundant $5$-prime coverings on $(\mathbb{Z}/18\mathbb{Z})^3$ and $(\mathbb{Z}/8\mathbb{Z})^3$ ($6\,344$ ordered cells total; at $k = 4$, all five primes $\{5, 13, 29, 89, 233\}$ lie below $250$ and each uniquely kills $12$ ordered cells); (III)~because $4 \mid 12$, Bugeaud's (2002) composite $m$-adic estimate applies at $m = 12^c$ with $g = 1$ even for $c = 1$ and unconditional constant $C = 66.8$, yielding an explicit \emph{independence-free} ceiling $K_0(12) = 7\,367$ closing all primes $q \ge 7\,369$ ($\text{SUM} = 0.999615 < 1$, verified to $60$-digit decimal precision); and (IV)~a complete finite registry of progressive 3D modular torus coverings closes all $934$ primes $7 \le q \le 7\,351$ with zero gaps using $4\,749$ distinct Lucas-certified primes (including three single-prime closures at $q = 47$, $q = 353$, and $q = 3\,061$). All analytical inequalities, all $4\,749$ Lucas primality certificates, and all $934/934$ zero-survivor covering refutations have been independently cross-verified ($0$ gaps, $0$ survivors, $16\,358.69\text{ s}$ on $4$ CPU threads) by a separate zero-shared-code clean-room C11 auditor performing Lagrange-complete Euler verification.
+\end{abstract}
+
+\section{Introduction and Main Theorem}
+
+For any integer base $B \ge 2$ and non-negative integer $N$, let $s_B(N)$ denote the sum of the base-$B$ digits of $N$. Bennett, Bugeaud, and Mignotte completely resolved the binary ($B = 2$) four-term equation $2^a + 2^b + 2^c + 1 = y^q$ for $q \ge 5$~\cite{bbm2012binary}, and qualitatively proved in~\cite{bbm2013general} that for any fixed base $B \ge 2$, the equation $B^a + B^b + B^c + 1 = y^q$ ($a > b > c > 0$) admits no solutions for sufficiently large prime exponents $q > K_0(B)$. In Problems~01--03 of this series~\cite{logvinovich2026fourth,logvinovich2026higher,logvinovich2026allpowers}, we made $K_0(10) = 7\,725$ explicit and proved unconditionally that $s_{10}(n^k) \neq 4$ for all $k \ge 3$ to infinity.
+
+In this paper, we extend complete unconditional closure to the duodecimal base $B = 12$.
+
+\begin{theorem}[Complete refutation of base-$12$ digit sum $4$ for all $k \ge 3$]\label{thm:main}
+Let $k \ge 3$ be any integer.
+\begin{enumerate}
+  \item The exponential Diophantine equation
+  \begin{equation}\label{eq:4term}
+  n^k = 12^a + 12^b + 12^c + 12^d
+  \end{equation}
+  has no solutions with $n \in \mathbb{Z}$ and $(a, b, c, d) \in \mathbb{Z}_{\ge 0}^4$.
+  \item Every integer $n \ge 0$ (and every $n \in \mathbb{Z}$ when $k$ is even) satisfies $s_{12}(n^k) \neq 4$.
+\end{enumerate}
+The threshold $k \ge 3$ is sharp, since $2^2 = 4_{12}$, $13^2 = 121_{12}$, $42^2 = 1030_{12}$, $145^2 = 10201_{12}$, and $1729^2 = 1002001_{12}$ all have base-$12$ digit sum~$4$.
+\end{theorem}
+
+\section{Pillar I: Universal \texorpdfstring{$(v_2, v_3)$}{(v2, v3)} Reduction and Modulo-11 Dichotomy}
+
+Every integer $k \ge 3$ is divisible by at least one element of $\{3, 4, 5\}$ or by a prime $q \ge 7$. The base $B = 12 = 2^2 \cdot 3$ yields an exceptionally clean universal reduction that eliminates all three $c = 0$ degenerate branches simultaneously.
+
+\begin{lemma}[Universal $(v_2, v_3)$ reduction and modulo-$11$ dichotomy]\label{lem:elem}
+\begin{enumerate}
+  \item Every $N \in \mathbb{Z}_{\ge 0}$ with $s_{12}(N) = 4$ can be written as $N = 12^a + 12^b + 12^c + 12^d$ with $a \ge b \ge c \ge d \ge 0$.
+  \item Any solution to~\eqref{eq:4term} with $k \ge 3$ satisfies $n^k = |n|^k > 0$, $c > d$ (setting $a' = a - d$, $b' = b - d$, $c' = c - d$, we have $c' \ge 1$), $k \mid d$, and via $y = |n| / 12^{d/k}$ reduces to
+  \begin{equation}\label{eq:3term}
+  y^k = 12^{a'} + 12^{b'} + 12^{c'} + 1, \qquad y \in \mathbb{Z}_{\ge 2},\quad a' \ge b' \ge c' \ge 1,\quad \gcd(y, 12) = 1.
+  \end{equation}
+  In particular, all three $c' = 0$ degenerate branches ($y^k = 4$, $y^k = 12^{a'} + 12^{b'} + 2$, and $y^k = 12^{a'} + 3$) are impossible for every $k \ge 3$.
+  \item If $5 \mid k$, then~\eqref{eq:4term} has no solutions, since $12 \equiv 1 \pmod{11}$ gives $12^a + 12^b + 12^c + 12^d \equiv 4 \pmod{11}$, whereas $\{r^5 \bmod 11 : r \in \mathbb{Z}\} = \{0, 1, 10\}$.
+  \item For every prime $q \ge 7$ and $a \ge b \ge c \ge 1$, any solution $(y, a, b, c)$ to $y^q = 12^a + 12^b + 12^c + 1$ satisfies $12^c \mid (y - 1)$ (hence $y \ge 12^c + 1 \ge 13$ and $\gcd(y, 12) = 1$). Consequently, Branch~4 ($a = b = c \ge 1$, i.e., $y^q = 3 \cdot 12^a + 1$) has no solutions for any prime $q \ge 7$, since $y^q \ge (12^a + 1)^7 > 3 \cdot 12^a + 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (2), since $12^a + 12^b + 12^c + 12^d \ge 4 > 0$, we must have $n \neq 0$, and $n > 0$ whenever $k$ is odd, so $n^k = |n|^k$. Write $|n|^k = 12^d S$ with $S = 12^{a'} + 12^{b'} + 12^{c'} + 1$ ($a' \ge b' \ge c' \ge 0$). Then $v_2(|n|^k) = 2d + v_2(S)$ and $v_3(|n|^k) = d + v_3(S)$ are both divisible by $k$, so
+\[
+k \mid \bigl(v_2(|n|^k) - 2v_3(|n|^k)\bigr) = v_2(S) - 2v_3(S).
+\]
+If $c' = 0$, there are exactly three cases:
+\begin{itemize}
+  \item $a' = b' = c' = 0$: $S = 4$, giving $(v_2(S), v_3(S)) = (2, 0)$ and $v_2(S) - 2v_3(S) = 2$;
+  \item $a' \ge b' \ge 1$, $c' = 0$: $S \equiv 2 \pmod{12}$, giving $(v_2(S), v_3(S)) = (1, 0)$ and $v_2(S) - 2v_3(S) = 1$;
+  \item $a' \ge 1$, $b' = c' = 0$: $S \equiv 3 \pmod{12}$, giving $(v_2(S), v_3(S)) = (0, 1)$ and $v_2(S) - 2v_3(S) = -2$.
+\end{itemize}
+None of $\{2, 1, -2\}$ is divisible by any integer $k \ge 3$. Thus $c' \ge 1$, whence $S \equiv 1 \pmod{12}$, $(v_2(S), v_3(S)) = (0, 0)$, $k \mid d$, and $y = |n|/12^{d/k} \ge 2$ satisfies~\eqref{eq:3term}.
+
+For (4), $y^q \equiv 1 \pmod{12^c}$ implies $y^q \equiv 1 \pmod{4^c}$ and $y^q \equiv 1 \pmod{3^c}$. Since $q \ge 7$ is prime, $\gcd(q, \varphi(4^c)) = \gcd(q, 2^{2c-1}) = 1$ and $\gcd(q, \varphi(3^c)) = \gcd(q, 2 \cdot 3^{c-1}) = 1$, so $x \mapsto x^q$ is an automorphism on both $(\mathbb{Z}/4^c\mathbb{Z})^\times$ and $(\mathbb{Z}/3^c\mathbb{Z})^\times$. Hence $y \equiv 1 \pmod{4^c}$ and $y \equiv 1 \pmod{3^c}$, giving $12^c \mid (y - 1)$; as $y \ge 2$, this forces $y \ge 12^c + 1$.
+\end{proof}
+
+\section{Pillar II: Small Non-Trivial Base Exponents \texorpdfstring{$k \in \{3, 4\}$}{k in 3, 4}}
+
+Unlike base~$10$ (where $3 \mid k$ dies modulo~$9$), in base~$12$ the cubes ($k = 3$) and fourth powers ($k = 4$) both survive modulo~$11$, while fifth powers ($k = 5$) die modulo~$11$. We close both $k = 3$ and $k = 4$ unconditionally via compact, strictly irredundant 3D modular torus coverings.
+
+\begin{theorem}[Minimal 3D torus closures for $k = 3$ and $k = 4$ in base~$12$]\label{thm:small}
+Equation~\eqref{eq:3term} has no solutions for $k = 3$ or $k = 4$:
+\begin{enumerate}
+  \item For $k = 3$, the $5$-prime covering $P_3 = \{19, 37, 157, 1\,801, 80\,749\}$ on $(\mathbb{Z}/18\mathbb{Z})^3$ ($5\,832$ ordered cells) leaves $0$ survivors (retaining $0 \bmod p$ as a cube) and is strictly irredundant (removing any single prime leaves $48$, $102$, $69$, $36$, or $12$ ordered survivors, respectively).
+  \item For $k = 4$, the $5$-prime covering $P_4 = \{5, 13, 29, 89, 233\}$ on $(\mathbb{Z}/8\mathbb{Z})^3$ ($512$ ordered cells, all primes $< 250$) leaves $0$ survivors and is strictly irredundant with completely symmetric drop-one survivor counts ($12$ ordered survivors upon removing any single prime).
+\end{enumerate}
+Every prime in $P_3 \cup P_4$ is certified deterministically by exact trial division and a Lucas primitive-root witness.
+\end{theorem}
+
+\begin{proof}
+For each $p \in P_k$, one verifies $p \equiv 1 \pmod k$, $\operatorname{ord}_p(12) \mid M$ (specifically $\operatorname{ord}_p(12) \in \{6, 9, 18\}$ for $P_3$ and $\{2, 4, 8\}$ for $P_4$), and checks directly over all $M^3$ ordered triples $(a, b, c) \in (\mathbb{Z}/M\mathbb{Z})^3$ that no triple satisfies $12^a + 12^b + 12^c + 1 \in \{0\} \cup (\mathbb{F}_p^\times)^k$ simultaneously for all $p \in P_k$. All $6\,344$ ordered cells and all ten drop-one irredundancy tests are verified directly in \nolinkurl{duodecimal_all_powers_digit_sum4_verifier.py}.
+\end{proof}
+
+\section{Pillar III: Independence-Free Analytical Ceiling \texorpdfstring{$K_0(12) = 7\,367$}{K0(12) = 7367} for All Primes \texorpdfstring{$q \ge 7\,369$}{q >= 7369}}
+
+We invoke the same two published, completely explicit theorems on linear forms in two rational logarithms used in Problem~03: Laurent~\cite{laurent2008} (Corollary~2, Table~1, with $(m, C_2) = (10, 25.2)$) and Bugeaud~\cite{bugeaud2002} (Theorem~2; cf.~\cite{bbm2013general}, Theorem~3.3).
+
+A major structural advantage of $B = 12$ over $B = 10$ is that $4 \mid 12$. Whenever $12^c \mid (y - 1)$ with $c \ge 1$, we automatically have $\nu_2(y - 1) \ge 2c \ge 2$ and $\nu_2(12^c) = 2c \ge 2$, as well as $\nu_3(y - 1) \ge c$ and $\nu_3(12^c) = c$. Thus Bugeaud's parameter $g = 1$ holds for \emph{every} $c \ge 1$ (including $c = 1$), allowing us to apply the unconditional constant $C = 66.8$ everywhere with \emph{zero multiplicative-independence case analysis}.
+
+\begin{theorem}[Explicit independence-free analytical closure for all primes $q \ge 7\,369$]\label{thm:analytic}
+For every prime $q \ge 7\,369$, equation~\eqref{eq:3term} has no solutions with $y \in \mathbb{Z}_{\ge 2}$ and $a \ge b \ge c \ge 1$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:elem}(2) and~(4), all $c = 0$ branches and Branch~4 ($a = b = c \ge 1$) are impossible. Only Branches~5, 6, and~7 remain, all with $a \ge b \ge c \ge 1$, $12^c \mid (y - 1)$, $y \ge 12^c + 1 \ge 13$, and $\gcd(y, 12) = 1$. Define
+\begin{align*}
+\theta_{12}(q) := &\;\frac{\log 3}{q\log 13 - \log 4} \\
+&+ \frac{25.2\log 12}{q}\!\left(1 + \frac{\log 4}{q\log 13 - \log 4}\right)\!\bigl(\max\{\log(2q/\log 12) + 0.38,\; 10\}\bigr)^2.
+\end{align*}
+
+\emph{Archimedean upper bound on $(a - b)/a$.} Whenever $a > b \ge 1$, write $y^q = 12^a + R$ with $0 < R < 3 \cdot 12^b$. Because $\gcd(y, 12) = 1$, $y$ and $12$ are multiplicatively independent, $a\log 12 < q\log y < a\log 12 + \log 4$, and
+\[
+0 < \Lambda := q\log y - a\log 12 = \log\!\Bigl(1 + \frac{R}{12^a}\Bigr) < 3 \cdot 12^{-(a-b)}.
+\]
+Hence $b' = \frac{a}{\log y} + \frac{q}{\log 12} < \frac{2q}{\log 12}$ and $a\log 12 > q\log 13 - \log 4$. Applying Laurent~\cite{laurent2008} (Corollary~2, Table~1, $(m, C_2) = (10, 25.2)$), dividing by $a\log 12$, and substituting $\log y < \frac{a\log 12 + \log 4}{q}$ gives
+\begin{equation}\label{eq:ab_bound}
+\frac{a - b}{a} < \theta_{12}(q).
+\end{equation}
+For $7\,369 \le q \le 18\,715$, $\log(2q/\log 12) + 0.38 < 10$, so the bracket equals $10$ and $\theta_{12}(q)$ is strictly decreasing; for $q \ge 18\,716$, $H(q) := \log(2q/\log 12) + 0.38 > 10 > 2$, and $\frac{d}{dq}(H(q)^2 / q) = H(q)(2 - H(q))/q^2 < 0$, so $\theta_{12}(q)$ is strictly decreasing for \emph{all} $q \ge 7\,369$, with $\theta_{12}(7\,369) < 0.849892$.
+
+\emph{Branch~5 ($a > b = c \ge 1$): $y^q = 12^a + 2\cdot 12^b + 1$.} By Lemma~\ref{lem:elem}(4), $y \ge 12^b + 1 > 12^b$, so $12^{bq} < y^q < 4 \cdot 12^a$ and $\frac{b}{a} < \frac{1}{q}\bigl(1 + \frac{\log 4}{q\log 13 - \log 4}\bigr) < 0.000136$ for $q \ge 7\,369$. Combined with~\eqref{eq:ab_bound},
+\[
+1 = \frac{a - b}{a} + \frac{b}{a} < 0.849892 + 0.000136 = 0.850028 < 1,
+\]
+a contradiction.
+
+\emph{$12^c$-adic upper bound on $b/a$ for Branches~6 and~7 ($a \ge b > c \ge 1$).} Here $y^q - (12^c + 1) = 12^b(12^{a-b} + 1)$ (or $2 \cdot 12^a$ in Branch~6). Note that in both branches $\nu_{12^c}(y^q - (12^c + 1)) = \lfloor b / c \rfloor$ (in Branch~6, $v_2(2\cdot 12^a) = 2a + 1$ and $v_3(2\cdot 12^a) = a$, so $\min(\lfloor (2a+1)/(2c)\rfloor, \lfloor a/c \rfloor) = \lfloor a/c \rfloor$). Set $m = 12^c = 2^{2c} \cdot 3^c$, $\alpha_1 = y$, $\alpha_2 = 12^c + 1$, $b_1 = q$, $b_2 = 1$, $g = 1$, and $C = 66.8$ (unconditional). By Lemma~\ref{lem:elem}(4), $\alpha_1, \alpha_2$ are coprime to $m$, $A_1 = \max(y, 12^c) = y$, $A_2 = 12^c + 1$, $\gcd(m, q, 1) = 1$, $\nu_2(\alpha_j - 1) \ge 2c = \max(2, 2c)$, and $\nu_3(\alpha_j - 1) \ge c$ for $j \in \{1, 2\}$. Hence Bugeaud~\cite{bugeaud2002} (Theorem~2) yields
+\[
+\nu_{12^c}\bigl(y^q - (12^c + 1)\bigr) \le \frac{66.8}{(c\log 12)^4}\,M_c(q)^2\,(\log y)\,\log(12^c + 1),
+\]
+where $M_c(q) = \max\bigl\{\log\bigl(\frac{q}{\log(12^c+1)} + \frac{1}{\log y}\bigr) + \log(c\log 12) + 0.64,\; 4c\log 12\bigr\}$.
+\begin{itemize}
+  \item \emph{Subcase $c = 1$ ($\nu_{12}(y^q - 13) = b$ exact):} Using $b' \le (q + 1)/\log 13$, set $\widetilde{M}_1(q) := \max\bigl\{\log\frac{q+1}{\log 13} + \log\log 12 + 0.64,\; 4\log 12\bigr\}$. Dividing by $a$ gives
+  \[
+  \frac{b}{a} \le \frac{66.8}{(\log 12)^4}\,\widetilde{M}_1(q)^2\,(\log 13)\,\frac{\log 12}{q}\!\left(1 + \frac{\log 4}{q\log 13 - \log 4}\right) =: \beta_1(q).
+  \]
+  For $7\,369 \le q \le 11\,285$, $\log\frac{q+1}{\log 13} + \log\log 12 + 0.64 < 4\log 12 \approx 9.940$, so $\widetilde{M}_1(q) = 4\log 12$ and $\beta_1(q)$ decreases strictly as $1/q$; for $q \ge 11\,286$, $\widetilde{M}_1(q) > 9.93 > 2$, so $\widetilde{M}_1(q)^2 / q$ is strictly decreasing. Thus $\beta_1(q) \le \beta_1(7\,369) < 0.149723$ for all $q \ge 7\,369$.
+
+  \item \emph{Subcase $c \ge 2$:} Here $\nu_{12^c}(y^q - (12^c + 1)) = \lfloor b/c \rfloor > b/c - 1$, so $b < c\,\nu_{12^c}(y^q - (12^c + 1)) + c$. Since $y > 12^c$, we have $a > qc$, so $c/a < 1/q$. Also $\log b' + \log(c\log 12) + 0.64 < \log(q + 1) + 0.64$.
+  \begin{itemize}
+    \item If $\log(q + 1) + 0.64 \le 4c\log 12$, then $M_c(q) = 4c\log 12$ and $c^3$ cancels identically:
+    \[
+    \frac{b}{a} \le \frac{66.8 \cdot 16\,\log(12^c + 1)}{c\log 12}\,\frac{1}{q}\!\left(1 + \frac{\log 4}{q\log(12^c + 1) - \log 4}\right) + \frac{1}{q} \le \beta_2(q),
+    \]
+    whose maximum over $c \ge 2$ occurs at $c = 2$ (as $\frac{\log(12^c+1)}{c\log 12}$ decreases monotonically to~$1$), giving $\beta_2(7\,369) < 0.145384$ and strict decrease for all $q \ge 7\,369$.
+    \item If $\log(q + 1) + 0.64 > 4c\log 12 \ge 8\log 12$, then $q \ge 226\,726\,090$ and $M_c(q) < \log(q + 1) + 0.64$, while $\frac{c\log(12^c+1)}{(c\log 12)^4}$ is maximized at $c = 2$, yielding $\frac{b}{a} < 4.73 \times 10^{-6} < 10^{-5} < \beta_2(7\,369)$.
+  \end{itemize}
+\end{itemize}
+
+\emph{Conclusion for Branches~6 and~7.} In Branch~6 ($b = a$), $1 = \frac{a}{a} \le \max(\beta_1(q), \beta_2(q)) < 0.149723 < 1$, impossible. In Branch~7 ($a > b > c \ge 1$), for all $q \ge 7\,369$ (verified to $60$-digit decimal precision in our verifier):
+\[
+1 = \frac{a - b}{a} + \frac{b}{a} < \theta_{12}(q) + \max\bigl(\beta_1(q),\, \beta_2(q)\bigr) < 0.849892 + 0.149723 = 0.999615 < 1,
+\]
+a contradiction (summarized in Table~\ref{tab:branches}).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Complete analytical closure of all seven branches of $y^q = 12^a + 12^b + 12^c + 1$ ($a \ge b \ge c \ge 0$) for all primes $q \ge 7\,369$. All displayed decimals are strict upward-rounded upper bounds verified to $60$-digit precision.}\label{tab:branches}
+\vspace{0.3em}
+\begin{tabular}{llllr}
+\toprule
+Branch & Equation & Method & At $q = 7\,369$ & Status \\
+\midrule
+1 ($a=b=c=0$) & $y^q = 4$ & $v_2 - 2v_3 = 2$ & --- & $\forall k \ge 3$ \\
+2 ($c=0,\, a \ge b \ge 1$) & $y^q = 12^a + 12^b + 2$ & $v_2 - 2v_3 = 1$ & --- & $\forall k \ge 3$ \\
+3 ($b=c=0,\, a \ge 1$) & $y^q = 12^a + 3$ & $v_2 - 2v_3 = -2$ & --- & $\forall k \ge 3$ \\
+4 ($a=b=c \ge 1$) & $y^q = 3\cdot 12^a + 1$ & $12^a \mid (y - 1) \implies y \ge 12^a + 1$ & --- & $\forall q \ge 7$ \\
+5 ($a > b = c \ge 1$) & $y^q = 12^a + 2\cdot 12^b + 1$ & $y > 12^b$ + Laurent Cor.\ 2 & $< 0.85003$ & $\forall q \ge 7\,369$ \\
+6 ($a = b > c \ge 1$) & $y^q = 2\cdot 12^a + 12^c + 1$ & Bugeaud Thm.\ 2 ($g=1, C=66.8$) & $< 0.14973$ & $\forall q \ge 7\,369$ \\
+7a ($c = 1$, any $y$) & $y^q = 12^a + 12^b + 13$ & Laurent + Bugeaud ($12, g=1, 66.8$) & $\mathbf{< 0.99962}$ & $\forall q \ge 7\,369$ \\
+7b ($c \ge 2$, any $y$) & $y^q = 12^a + 12^b + 12^c + 1$ & Laurent + Bugeaud ($12^c, g=1, 66.8$) & $< 0.99528$ & $\forall q \ge 7\,369$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pillar IV: Complete 3D Modular Torus Registry for All 934 Primes \texorpdfstring{$7 \le q \le 7\,351$}{7 <= q <= 7351}}
+
+By Lemma~\ref{lem:elem}, Theorem~\ref{thm:small}, and Theorem~\ref{thm:analytic}, proving Theorem~\ref{thm:main} unconditionally for all $k \ge 3$ reduces to refuting~\eqref{eq:3term} for each of the $934$ primes $q$ in $7 \le q \le 7\,351$ (noting that there are no primes between $7\,351$ and $7\,369$).
+
+\subsection{Soundness of Progressive 3D Modular Torus Lifting}
+
+For a fixed prime $q \ge 7$, let $P_q = (p_1, p_2, \dots, p_s)$ be an ordered sequence of primes $p_i > 3$ satisfying $p_i \equiv 1 \pmod q$, with exact multiplicative orders $o_i = \operatorname{ord}_{p_i}(12)$. Set $M_1 = o_1$, $M_i = \operatorname{lcm}(M_{i-1}, o_i)$ with lift factors $r_i = M_i / M_{i-1}$ ($i \ge 2$), and $M = M_s$.
+
+\begin{lemma}[Soundness of symmetry-reduced progressive lifting]\label{lem:lift}
+Define $S_1 \subseteq \{(a_0, b_0, c_0) \in \{0, \dots, M_1 - 1\}^3 : a_0 \ge b_0 \ge c_0\}$ as the set of unordered triples modulo $M_1$ for which $v_{p_1}(a_0, b_0, c_0) := (12^{a_0} + 12^{b_0} + 12^{c_0} + 1) \bmod p_1$ is a $q$-th power residue modulo $p_1$ (explicitly retaining $v_{p_1} \equiv 0 \pmod{p_1}$). For $i = 2, \dots, s$, define $S_i$ inductively as the set of canonical descending triples $\operatorname{sort}(a_0 + k_a M_{i-1},\, b_0 + k_b M_{i-1},\, c_0 + k_c M_{i-1})$ over $(a_0, b_0, c_0) \in S_{i-1}$ and $(k_a, k_b, k_c) \in \{0, \dots, r_i - 1\}^3$ such that $v_{p_i}$ is a $q$-th power residue modulo $p_i$. If $S_s = \emptyset$, then equation~\eqref{eq:3term} has no solutions for exponent $q$.
+\end{lemma}
+
+\begin{proof}
+Identical to Lemma~5 of Problem~03~\cite{logvinovich2026allpowers}, replacing base~$10$ with base~$12$: by symmetry of $12^a + 12^b + 12^c + 1$ in $(a, b, c)$ and induction on $i$, any solution $(y, a, b, c)$ has a permutation of $(a \bmod M_i, b \bmod M_i, c \bmod M_i)$ lying in $S_i$ for every $i = 1, \dots, s$. Hence $S_s = \emptyset$ refutes~\eqref{eq:3term}.
+\end{proof}
+
+\subsection{Complete 934-Prime Witness Registry Summary}
+
+Running our deterministic 4-thread L2-bitset C11 prover \texttt{torus\_prover\_B12\_v1.c} closed $933 / 934$ primes in $13\,749.1\text{ s}$ ($3\text{ h } 49\text{ m}$), leaving only $q = 6\,791$, which was closed in $1\,257.5\text{ s}$ ($21\text{ m}$) using four primes ($M = 217\,312$) via our dedicated zero-lifting inline 3-prime engine \nolinkurl{torus_B12_finish_6791.c}. The complete $934$-row registry is archived in \texttt{witnesses\_B12\_7\_7351.csv} ($49\,189$ bytes, $0$ gaps, $0$ duplicates). Table~\ref{tab:registry} summarizes the global audit statistics, and Appendix~\ref{app:samples} lists $20$ highlighted rows.
+
+\begin{remark}[Three single-prime closures and shared small-order witnesses]\label{rem:single}
+Because $12^7 - 1 = 11 \cdot 659 \cdot 4\,943$ (with $659 - 1 = 2 \cdot 7 \cdot 47$ and $4\,943 - 1 = 2 \cdot 7 \cdot 353$) and $12^{13} - 1 = 11 \cdot 477\,517 \cdot 20\,369\,233$ (with $477\,517 - 1 = 2^2 \cdot 3 \cdot 13 \cdot 3\,061$), the three primes $659$, $4\,943$, and $477\,517$ each appear twice in the registry: first as part of the coverings for $q = 7$ and $q = 13$, and second as standalone \emph{single-prime refutations} closing $q = 47$ ($M = 7$), $q = 353$ ($M = 7$), and $q = 3\,061$ ($M = 13$) in isolation. This accounts exactly for the $4\,752$ witness entries across $4\,749$ distinct primes.
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Global audit summary of the complete $934$-prime witness registry \texttt{witnesses\_B12\_7\_7351.csv} closing all prime exponents $7 \le q \le 7\,351$ for base $B = 12$.}\label{tab:registry}
+\vspace{0.3em}
+\begin{tabular}{ll}
+\toprule
+Metric & Verified Value \\
+\midrule
+Prime exponent interval $[q_{\min}, q_{\max}]$ & $[7,\; 7\,351]$ ($934 / 934$ primes, $0$ gaps, $0$ duplicates) \\
+Total witness entries / distinct primes & $4\,752$ entries / $4\,749$ distinct primes (all $p > 3$, $q \mid (p - 1)$) \\
+Primality certification of all $4\,749$ primes & Exact trial division up to $\lfloor\sqrt{p}\rfloor$ + full Lucas witness \\
+Smallest / largest witness prime $p$ & $p_{\min} = 23$ ($q = 11$) $\;\big/\;$ $p_{\max} = 5\,248\,816\,753$ ($q = 6\,961$, $\lfloor\sqrt{p}\rfloor = 72\,448$) \\
+Single-prime closures ($|P_q| = 1$) & $q = 47$ ($659$, $M = 7$), $q = 353$ ($4\,943$, $M = 7$), $q = 3\,061$ ($477\,517$, $M = 13$) \\
+Covering size $|P_q|$ distribution & $\min = 1$, median $= 4$, mean $= 5.09$, $\max = 21$ \\
+Largest torus modulus $M = \operatorname{lcm}(\operatorname{ord}_{p_i}(12))$ & $M_{\max} = 7\,281\,414\,000$ (at $q = 6\,421$) \\
+Clean-room C11 audit (4 threads) & \textbf{PASSED 100\%}: $934 / 934$ primes, $0$ gaps, $0$ survivors ($16\,358.69\text{ s}$) \\
+Deterministic CSV SHA-256 receipt & \texttt{\scriptsize e3d4139b8655ded6a2669581e9ddc3e642117bbd8bce26cdd7653a390208cf38} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $k \ge 3$ be any integer. By Lemma~\ref{lem:elem}(2), any solution to~\eqref{eq:4term} reduces to~\eqref{eq:3term} with $a' \ge b' \ge c' \ge 1$. If $5 \mid k$, Lemma~\ref{lem:elem}(3) refutes~\eqref{eq:4term}. If $3 \mid k$ or $4 \mid k$, Theorem~\ref{thm:small} refutes~\eqref{eq:3term} and hence~\eqref{eq:4term}. Otherwise $k$ has a prime divisor $q \ge 7$:
+\begin{itemize}
+  \item If $7 \le q \le 7\,351$, Lemma~\ref{lem:lift} applied to the witness sequence $P_q$ archived in the $934$-prime registry (\texttt{witnesses\_B12\_7\_7351.csv}) yields $S_s = \emptyset$, refuting~\eqref{eq:3term} and hence~\eqref{eq:4term}.
+  \item If $q \ge 7\,369$, Theorem~\ref{thm:analytic} refutes~\eqref{eq:3term} and Lemma~\ref{lem:elem}(2) refutes~\eqref{eq:4term}.
+\end{itemize}
+Statement~(2) follows immediately from statement~(1) and Lemma~\ref{lem:elem}(1)--(2).
+\end{proof}
+
+\section{Dual-Codebase Verification and Reproducibility}
+
+To maintain zero single-point-of-failure reliance, the repository provides two separate, zero-dependency verification pipelines:
+\begin{enumerate}
+  \item \emph{Standalone Python~3 verifier} (\nolinkurl{duodecimal_all_powers_digit_sum4_verifier.py}, version \texttt{v1.0.1}, $16/16$ self-tests): deterministically verifies Pillar~I ($(v_2, v_3)$ valuations, modulo~$11$, $k = 2$ sharpness examples including $1\,729^2$), Pillar~II (full ordered $6\,344$-cell audit and drop-one strict irredundancy for $k \in \{3, 4\}$), Pillar~III (all analytical branches at $q = 7\,369$, exact integer switch points, and monotonicity checkpoints up to $q = 10^{12}$ in $60$-digit stdlib \texttt{decimal} arithmetic), and Pillar~IV (SHA-256 integrity, $934/934$ prime completeness, exact trial primality + Lucas witnesses + exact $\operatorname{ord}_p(12)$ + $M = \operatorname{lcm}$ for all $4\,749$ distinct primes, direct pure-Python $0$-survivor verification of all three single-prime knockouts $q \in \{47, 353, 3\,061\}$, and progressive-lifting spot-audits for $q \in \{7, 11, 13, 17, 19, 23, 29, 43\}$). Rejects $4/4$ re-hashed forged certificates.
+  \item \emph{Clean-room independent C11 auditor} (\texttt{independent\_auditor\_p04\_B12.c}): shares \emph{zero code} with the provers. For every row of \texttt{witnesses\_B12\_7\_7351.csv}, it re-verifies exact trial primality, Lucas witnesses, direct step-by-step $\operatorname{ord}_p(12)$, and $S_s = \emptyset$ via \emph{Lagrange-complete Euler verification} (confirming $e = (p - 1)/q$ distinct nonzero roots of $X^e \equiv 1 \pmod p$ in $\mathbb{F}_p$) across all $934/934$ primes in parallel. The complete clean-room audit \textbf{passed 100\%} ($934/934$ primes, $0$ gaps, $0$ survivors) in $16\,358.69\text{ s}$ ($4\text{ h } 32\text{ m } 39\text{ s}$ wall time on $4$ CPU threads; verbatim console log archived in \nolinkurl{clean_room_audit_log_B12_934.txt}).
+\end{enumerate}
+
+The deterministic SHA-256 receipt of \texttt{proof\_certificate\_duodecimal\_all\_powers\_s4.json} is:
+\begin{center}
+\texttt{\small a87405852c0fb0e3aad983f1facfaa9860152eb1fcf9f4042205b706e602df4a}
+\end{center}
+Reproducibility commands (pure Python~3 stdlib + pure C11/POSIX pthreads):
+\begin{Verbatim}[fontsize=\small]
+python3 duodecimal_all_powers_digit_sum4_verifier.py --prove
+python3 duodecimal_all_powers_digit_sum4_verifier.py --self-test
+python3 duodecimal_all_powers_digit_sum4_verifier.py --verify-cert \
+        proof_certificate_duodecimal_all_powers_s4.json
+
+clang -O3 -std=c11 -pthread independent_auditor_p04_B12.c \
+      -o independent_auditor_p04_B12
+./independent_auditor_p04_B12 witnesses_B12_7_7351.csv 7 7351 4
+\end{Verbatim}
+
+\section{Epistemic Scope and Anti-Overclaim Statement}
+
+Every analytical bound in Theorem~\ref{thm:analytic} uses strictly the verbatim published constants of Laurent~\cite{laurent2008} (Corollary~2, Table~1) and Bugeaud~\cite{bugeaud2002} (Theorem~2; unconditional $C = 66.8$, $g = 1$), verified to $60$-digit decimal precision with zero fitted parameters and zero heuristic shortcuts. Every finite prime witness is certified by exact deterministic trial division and Lucas primitive-root witnesses with zero probabilistic primality tests. The full $934$-prime registry is archived as plain-text CSV so any independent researcher can audit any single prime $q$ or the entire range $[7, 7\,351]$ from scratch using \texttt{independent\_auditor\_p04\_B12.c} or an independent implementation.
+
+\begin{thebibliography}{7}
+\bibitem{laurent2008}
+M.~Laurent,
+\emph{Linear forms in two logarithms and interpolation determinants II},
+Acta Arith.\ \textbf{133} (2008), 325--348.
+
+\bibitem{bugeaud2002}
+Y.~Bugeaud,
+\emph{Linear forms in $p$-adic logarithms and the Diophantine equation $(x^n - 1)/(x - 1) = y^q$},
+Compositio Math.\ \textbf{132} (2002), 137--158.
+
+\bibitem{bbm2012binary}
+M.~A.~Bennett, Y.~Bugeaud, and M.~Mignotte,
+\emph{Perfect powers with few binary digits and related Diophantine problems, II},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{153} (2012), 525--540.
+
+\bibitem{bbm2013general}
+M.~A.~Bennett, Y.~Bugeaud, and M.~Mignotte,
+\emph{Perfect powers with few binary digits and related Diophantine problems},
+Ann.\ Sc.\ Norm.\ Super.\ Pisa Cl.\ Sci.\ (5) \textbf{12} (2013), 941--953.
+
+\bibitem{logvinovich2026fourth}
+V.~Logvinovich,
+\emph{Unconditional Proof That No Perfect Fourth Power Has Base-10 Digit Sum Equal to 4: A Minimal 5-Prime Covering on the 3D Modular Torus $(\mathbb{Z}/24\mathbb{Z})^3$},
+Preprint, December 2026. DOI:~\href{https://doi.org/10.13140/RG.2.2.15610.73922}{\texttt{10.13140/RG.2.2.15610.73922}}.
+
+\bibitem{logvinovich2026higher}
+V.~Logvinovich,
+\emph{Unconditional Refutation of Base-10 Digit Sum 4 for Higher Powers: Irredundant 3D Torus Coverings for All $3 \le k \le 18$ and Complete Galois Classification Over $\mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5})$},
+Preprint, December 2026. DOI:~\href{https://doi.org/10.13140/RG.2.2.25047.92322}{\texttt{10.13140/RG.2.2.25047.92322}}.
+
+\bibitem{logvinovich2026allpowers}
+V.~Logvinovich,
+\emph{No Perfect Power $n^k$ ($k \ge 3$) Has Base-10 Digit Sum Equal to 4: Explicit Linear Forms in Two Logarithms Combined with Complete 3D Modular Torus Coverings for All Primes $q \le 7\,723$},
+Preprint, December 2026. DOI:~\href{https://doi.org/10.13140/RG.2.2.14313.12641}{\texttt{10.13140/RG.2.2.14313.12641}}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Selected Entries from the 934-Prime Duodecimal Witness Registry}\label{app:samples}
+
+Table~\ref{tab:samples} displays $20$ highlighted rows extracted verbatim from \texttt{witnesses\_B12\_7\_7351.csv}: all three single-prime refutations ($q = 47$, $q = 353$, and $q = 3\,061$), the first eight primes in the registry ($7 \le q \le 31$), the hardest exponent $q = 6\,791$ closed by \nolinkurl{torus_B12_finish_6791.c} in four primes, and eight high-exponent primes up to the analytical cutoff $q = 7\,351$.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Twenty highlighted rows from \texttt{witnesses\_B12\_7\_7351.csv} ($S_s = \emptyset$ by Lemma~\ref{lem:lift}).}\label{tab:samples}
+\vspace{0.3em}
+\begin{tabular}{rrrlp{8.2cm}}
+\toprule
+$q$ & Torus $M$ & $|P_q|$ & Category & Ordered Witness Prime Sequence $P_q$ \\
+\midrule
+$47$ & $7$ & $1$ & Single-prime & $\{$$659$$\}$ \\
+$353$ & $7$ & $1$ & Single-prime & $\{$$4\,943$$\}$ \\
+$3061$ & $13$ & $1$ & Single-prime & $\{$$477\,517$$\}$ \\
+$7$ & $14$ & $4$ & Small $q$ & $\{$$659$, $4\,943$, $211$, $13\,063$$\}$ \\
+$11$ & $66$ & $5$ & Small $q$ & $\{$$23$, $886\,381$, $67$, $199$, $1\,453$$\}$ \\
+$13$ & $52$ & $6$ & Small $q$ & $\{$$477\,517$, $36\,037$, $79$, $222\,379$, $53$, $677$$\}$ \\
+$17$ & $204$ & $5$ & Small $q$ & $\{$$2\,693\,651$, $2\,551$, $103$, $307$, $409$$\}$ \\
+$19$ & $228$ & $7$ & Small $q$ & $\{$$3\,307$, $8\,209$, $1\,977\,673$, $229$, $457$, $62\,701$, $114\,001$$\}$ \\
+$23$ & $138$ & $5$ & Small $q$ & $\{$$47$, $829$, $12\,421$, $139$, $277$$\}$ \\
+$29$ & $29$ & $3$ & Small $q$ & $\{$$59$, $368\,939$, $24\,767$$\}$ \\
+$31$ & $248$ & $5$ & Small $q$ & $\{$$373$, $1\,263\,499$, $617\,521$, $1\,489$, $2\,729$$\}$ \\
+$6301$ & $176\,428$ & $5$ & High $q$ & $\{$$264\,643$, $5\,292\,841$, $29\,375\,263$, $119\,088\,901$, $1\,347\,733\,493$$\}$ \\
+$6421$ & $7\,281\,414\,000$ & $13$ & High $q$ & $\{$$1\,618\,093$, $18\,800\,689$, $41\,916\,289$, $5\,085\,433$, $483\,925\,087$, $192\,631$, $385\,261$, $3\,467\,341$, $1\,040\,203$, $3\,852\,601$, $6\,421\,001$, $269\,683$, $719\,153$$\}$ \\
+$6791$ & $217\,312$ & $4$ & Ultra-finisher & $\{$$1\,195\,217$, $1\,303\,873$, $25\,398\,341$, $217\,313$$\}$ \\
+$6871$ & $1\,484\,136$ & $8$ & High $q$ & $\{$$41\,227$, $714\,982\,519$, $494\,713$, $742\,069$, $1\,113\,103$, $1\,484\,137$, $7\,420\,681$, $7\,530\,617$$\}$ \\
+$6961$ & $1\,002\,384$ & $9$ & High $q$ & $\{$$125\,299$, $1\,754\,173$, $209\,122\,363$, $874\,830\,637$, $3\,611\,088\,361$, $4\,659\,957\,919$, $460\,929\,577$, $5\,248\,816\,753$, $8\,019\,073$$\}$ \\
+$7213$ & $432\,780$ & $7$ & High $q$ & $\{$$432\,781$, $45\,268\,789$, $427\,225\,991$, $4\,197\,967$, $6\,491\,701$, $1\,075\,631\,413$, $1\,558\,009$$\}$ \\
+$7229$ & $780\,732$ & $6$ & High $q$ & $\{$$173\,497$, $10\,409\,761$, $161\,524\,777$, $285\,184\,051$, $780\,733$, $390\,367$$\}$ \\
+$7349$ & $88\,188$ & $4$ & High $q$ & $\{$$14\,699$, $12\,699\,073$, $1\,940\,137$, $352\,753$$\}$ \\
+$7351$ & $58\,808$ & $4$ & High $q$ & $\{$$2\,469\,937$, $614\,220\,157$, $646\,889$, $1\,705\,433$$\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
